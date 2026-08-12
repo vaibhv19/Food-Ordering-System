@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { fetchCategories, fetchMealsByCategory } from '../api/meals';
+import { fetchCategories, fetchMealsByCategory, mockPriceFromId } from '../api/meals';
 import CategoryTabs from '../components/CategoryTabs';
 import MenuGrid from '../components/MenuGrid';
+import MealDetailModal from '../components/MealDetailModal';
 
 export default function MenuPage() {
   const [categories, setCategories] = useState([]);
@@ -51,8 +52,10 @@ export default function MenuPage() {
     loadMeals(activeCategory);
   }, [activeCategory]);
 
+  const [selectedMealId, setSelectedMealId] = useState(null);
+
   const handleSelectMeal = (idMeal) => {
-    console.log("Meal selected:", idMeal);
+    setSelectedMealId(idMeal);
   };
 
   const handleAddToCart = (meal, price) => {
@@ -87,6 +90,15 @@ export default function MenuPage() {
         onAddToCart={handleAddToCart}
         onRetry={() => loadMeals(activeCategory)}
       />
+
+      {selectedMealId && (
+        <MealDetailModal
+          mealId={selectedMealId}
+          onClose={() => setSelectedMealId(null)}
+          onAddToCart={handleAddToCart}
+          price={mockPriceFromId(selectedMealId)}
+        />
+      )}
     </div>
   );
 }
