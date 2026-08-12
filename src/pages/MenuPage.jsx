@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { fetchCategories, fetchMealsByCategory } from '../api/meals';
 import CategoryTabs from '../components/CategoryTabs';
+import MenuGrid from '../components/MenuGrid';
 
 export default function MenuPage() {
   const [categories, setCategories] = useState([]);
@@ -50,6 +51,14 @@ export default function MenuPage() {
     loadMeals(activeCategory);
   }, [activeCategory]);
 
+  const handleSelectMeal = (idMeal) => {
+    console.log("Meal selected:", idMeal);
+  };
+
+  const handleAddToCart = (meal, price) => {
+    console.log("Add to cart:", meal.strMeal, "at $", price);
+  };
+
   return (
     <div className="p-4 md:p-8 flex flex-col gap-6">
       <div>
@@ -70,10 +79,14 @@ export default function MenuPage() {
         onRetry={loadCategories}
       />
       
-      {/* For Task 4, we will render MenuGrid here */}
-      <div className="py-12 text-center font-mono text-xs text-ink/40 border border-dashed border-ink/10 rounded-sm">
-        [ MEAL SELECTION WILL RENDER HERE ]
-      </div>
+      <MenuGrid
+        meals={meals}
+        loading={mealsLoading}
+        error={mealsError}
+        onSelectMeal={handleSelectMeal}
+        onAddToCart={handleAddToCart}
+        onRetry={() => loadMeals(activeCategory)}
+      />
     </div>
   );
 }
