@@ -3,6 +3,7 @@ import { fetchCategories, fetchMealsByCategory, mockPriceFromId } from '../api/m
 import CategoryTabs from '../components/CategoryTabs';
 import MenuGrid from '../components/MenuGrid';
 import MealDetailModal from '../components/MealDetailModal';
+import { useCart } from '../context/CartContext';
 
 export default function MenuPage() {
   const [categories, setCategories] = useState([]);
@@ -54,12 +55,14 @@ export default function MenuPage() {
 
   const [selectedMealId, setSelectedMealId] = useState(null);
 
+  const { addToCart } = useCart();
+
   const handleSelectMeal = (idMeal) => {
     setSelectedMealId(idMeal);
   };
 
   const handleAddToCart = (meal, price) => {
-    console.log("Add to cart:", meal.strMeal, "at $", price);
+    addToCart(meal, price);
   };
 
   return (
