@@ -5,14 +5,24 @@ import { ClipboardList, ArrowLeft, CheckCircle2 } from 'lucide-react';
 
 export default function CheckoutPage() {
   const { cartItems, cartTotal, clearCart } = useCart();
-  const [form, setForm] = useState({ name: '', tableOrAddress: 'Table #01', notes: '' });
+  const [form, setForm] = useState({ name: '', tableOrAddress: 'Table #01', notes: '', deliveryMethod: 'pickup' });
   const [errors, setErrors] = useState({});
   const [isPlaced, setIsPlaced] = useState(false);
   const [orderDetails, setOrderDetails] = useState(null);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
+    setForm((prev) => {
+      const updated = { ...prev, [name]: value };
+      if (name === 'deliveryMethod') {
+        if (value === 'delivery' && prev.tableOrAddress === 'Table #01') {
+          updated.tableOrAddress = '';
+        } else if (value === 'pickup' && !prev.tableOrAddress) {
+          updated.tableOrAddress = 'Table #01';
+        }
+      }
+      return updated;
+    });
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: '' }));
     }
@@ -82,8 +92,18 @@ export default function CheckoutPage() {
                 <span className="font-bold">{orderDetails.customer.name}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[10px] text-ink/50">STATION:</span>
+                <span className="text-[10px] text-ink/50">DISPATCH:</span>
+                <span className="font-bold uppercase text-stamp-red">{orderDetails.customer.deliveryMethod}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-[10px] text-ink/50">LOCATION:</span>
                 <span className="font-bold">{orderDetails.customer.tableOrAddress}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-[10px] text-ink/50">ESTIMATED ETA:</span>
+                <span className="font-bold text-stamp-green">
+                  {orderDetails.customer.deliveryMethod === 'pickup' ? '~15 MIN' : '~40 MIN'}
+                </span>
               </div>
               {orderDetails.customer.notes && (
                 <div className="flex flex-col border-t border-ink/5 pt-1 mt-1 text-[10px]">
@@ -202,9 +222,60 @@ export default function CheckoutPage() {
             )}
           </div>
 
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-1.5 border-t border-dashed border-ink/10 pt-3">
+            <span className="font-mono text-[10px] uppercase text-ink/60">
+              DISPATCH MODE <span className="text-stamp-red">*</span>
+            </span>
+            <div className="grid grid-cols-2 gap-4">
+              {/* Pickup Radio Option */}
+              <label 
+                className={`flex flex-col p-3 border-2 cursor-pointer transition-all focus-within:ring-2 focus-within:ring-stamp-red select-none rounded-none ${
+                  form.deliveryMethod === 'pickup'
+                    ? 'border-stamp-red bg-stamp-red/5 font-bold text-stamp-red'
+                    : 'border-ink/20 hover:border-ink/50 text-ink/60 bg-paper-light'
+                }`}
+              >
+                <div className="flex items-center gap-2 font-mono text-xs">
+                  <input
+                    type="radio"
+                    name="deliveryMethod"
+                    value="pickup"
+                    checked={form.deliveryMethod === 'pickup'}
+                    onChange={handleInputChange}
+                    className="sr-only"
+                  />
+                  <span>[ {form.deliveryMethod === 'pickup' ? 'X' : ' '} ] PICKUP</span>
+                </div>
+                <span className="font-mono text-[9px] mt-1 text-ink/50 block">Ready in ~15 min</span>
+              </label>
+
+              {/* Delivery Radio Option */}
+              <label 
+                className={`flex flex-col p-3 border-2 cursor-pointer transition-all focus-within:ring-2 focus-within:ring-stamp-red select-none rounded-none ${
+                  form.deliveryMethod === 'delivery'
+                    ? 'border-stamp-red bg-stamp-red/5 font-bold text-stamp-red'
+                    : 'border-ink/20 hover:border-ink/50 text-ink/60 bg-paper-light'
+                }`}
+              >
+                <div className="flex items-center gap-2 font-mono text-xs">
+                  <input
+                    type="radio"
+                    name="deliveryMethod"
+                    value="delivery"
+                    checked={form.deliveryMethod === 'delivery'}
+                    onChange={handleInputChange}
+                    className="sr-only"
+                  />
+                  <span>[ {form.deliveryMethod === 'delivery' ? 'X' : ' '} ] DELIVERY</span>
+                </div>
+                <span className="font-mono text-[9px] mt-1 text-ink/50 block">Arrives in ~40 min</span>
+              </label>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-1.5 border-t border-dashed border-ink/10 pt-3">
             <label htmlFor="tableOrAddress" className="font-mono text-[10px] uppercase text-ink/60">
-              Table Number or Simulated Address <span className="text-stamp-red">*</span>
+              {form.deliveryMethod === 'pickup' ? 'Table Number / Station' : 'Simulated Delivery Address'} <span className="text-stamp-red">*</span>
             </label>
             <input
               type="text"
@@ -212,7 +283,7 @@ export default function CheckoutPage() {
               name="tableOrAddress"
               value={form.tableOrAddress}
               onChange={handleInputChange}
-              placeholder="e.g. Table #01, or 456 College Ave"
+              placeholder={form.deliveryMethod === 'pickup' ? "e.g. Table #01" : "e.g. 456 College Ave"}
               className={`w-full px-3 py-2 border-2 font-mono text-xs focus-visible:ring-2 focus-visible:ring-stamp-red outline-none rounded-none ${
                 errors.tableOrAddress ? 'border-stamp-red' : 'border-ink/20'
               }`}
