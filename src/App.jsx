@@ -6,7 +6,7 @@ import CheckoutPage from './pages/CheckoutPage';
 import CartDrawer from './components/CartDrawer';
 
 export default function App() {
-  const { cartItemCount } = useCart();
+  const { cartItemCount, cartTotal } = useCart();
   const [isCartOpen, setIsCartOpen] = useState(false);
 
   return (
@@ -78,6 +78,27 @@ export default function App() {
             </span>
           </div>
         </footer>
+
+        {/* Floating Cart Bar */}
+        {cartItemCount > 0 && (
+          <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[90%] max-w-md select-none print:hidden transition-all duration-300">
+            <button
+              onClick={() => setIsCartOpen(true)}
+              className="w-full bg-stamp-red text-white border-double border-4 border-white shadow-[0_4px_12px_rgba(28,26,23,0.35)] px-4 py-3 flex items-center justify-between font-mono text-xs uppercase tracking-wider hover:bg-ink hover:border-white transition-colors focus-visible:ring-2 focus-visible:ring-stamp-red outline-none rounded-none"
+              aria-label={`View active ordering slip. ${cartItemCount} items, total ₹${cartTotal}.`}
+            >
+              <div className="flex items-center gap-2">
+                <span className="font-bold">{cartItemCount} {cartItemCount === 1 ? 'ITEM' : 'ITEMS'}</span>
+                <span className="text-white/40 font-bold">•</span>
+                <span className="font-bold">₹{cartTotal}</span>
+              </div>
+              <div className="flex items-center gap-1 font-bold">
+                <span>VIEW TICKET</span>
+                <span>→</span>
+              </div>
+            </button>
+          </div>
+        )}
 
         {/* Cart Drawer */}
         <CartDrawer isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
