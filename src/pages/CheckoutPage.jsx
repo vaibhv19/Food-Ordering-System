@@ -60,12 +60,12 @@ export default function CheckoutPage() {
 
   if (isPlaced && orderDetails) {
     return (
-      <div className="p-4 md:p-8 flex flex-col items-center justify-center max-w-lg mx-auto">
-        <div className="w-full bg-white border-4 border-ink shadow-[12px_12px_0px_0px_rgba(28,26,23,0.15)] p-6 relative flex flex-col gap-6 select-text rounded-none">
+      <div className="p-4 md:p-8 flex flex-col items-center justify-center max-w-lg mx-auto print:p-0">
+        <div className="w-full bg-white border-4 border-ink shadow-[12px_12px_0px_0px_rgba(28,26,23,0.15)] p-6 relative flex flex-col gap-6 select-text rounded-none printable-receipt">
           <div className="absolute top-0 left-0 right-0 h-1 bg-dashed border-t border-ink/20" />
 
           {/* Success Banner */}
-          <div className="flex flex-col items-center text-center pb-4 border-b-2 border-dashed border-ink/20">
+          <div className="flex flex-col items-center text-center pb-4 border-b-2 border-dashed border-ink/20 print:hidden">
             <CheckCircle2 className="text-stamp-green w-10 h-10 mb-2 animate-bounce" />
             <h2 className="font-elite text-lg uppercase font-bold text-stamp-green tracking-wide">
               SIMULATED ORDER CONFIRMED
@@ -134,16 +134,23 @@ export default function CheckoutPage() {
             </div>
 
             {/* Stamp Detail */}
-            <div className="mx-auto border-4 border-stamp-red border-double text-stamp-red font-elite text-base font-bold py-1 px-4 rotate-3 uppercase tracking-wider my-2.5 inline-block select-none opacity-85">
+            <div className="mx-auto border-4 border-stamp-red border-double text-stamp-red font-elite text-base font-bold py-1 px-4 rotate-3 uppercase tracking-wider my-2.5 inline-block select-none opacity-85 print:opacity-100">
               [ PAID SIMULATION ]
             </div>
 
-            <p className="text-[9px] text-center text-ink/40 italic">
+            <p className="text-[9px] text-center text-ink/40 italic print:hidden">
               Order simulation finished. All state records wiped from memory cache.
             </p>
+
+            <button
+              onClick={() => window.print()}
+              className="mt-3 w-full py-2.5 border-2 border-dashed border-ink hover:bg-ink hover:text-paper transition-all font-mono text-xs uppercase tracking-wider font-bold select-none print:hidden rounded-none stamp-btn focus-visible:ring-2 focus-visible:ring-stamp-red"
+            >
+              [ 🖨️ PRINT RECEIPT ]
+            </button>
           </div>
 
-          <div className="border-t border-ink/10 pt-4 text-center">
+          <div className="border-t border-ink/10 pt-4 text-center print:hidden">
             <Link
               to="/"
               className="inline-flex items-center gap-2 px-4 py-2 border-2 border-ink text-ink font-mono text-xs uppercase tracking-wider hover:bg-ink hover:text-paper transition-all focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-stamp-red font-bold rounded-none"

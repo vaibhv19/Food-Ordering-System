@@ -76,3 +76,49 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Print layout for clean ticket receipts */
+@media print {
+  body {
+    background: none !important;
+    color: #1c1a17 !important;
+    font-family: "Courier Prime", monospace !important;
+  }
+  
+  /* Hide all elements on the page */
+  body * {
+    visibility: hidden;
+    background: none !important;
+    box-shadow: none !important;
+    border-color: #1c1a17 !important;
+  }
+  
+  /* Show only receipt elements */
+  .printable-receipt,
+  .printable-receipt * {
+    visibility: visible;
+  }
+  
+  /* Absolute position layout for printer */
+  .printable-receipt {
+    position: absolute;
+    left: 50% !important;
+    top: 0 !important;
+    transform: translateX(-50%) !important;
+    width: 100% !important;
+    max-width: 4.5in !important; /* Width of standard receipt ticket */
+    border: 4px double #1c1a17 !important;
+    padding: 1.5rem !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    background-color: white !important;
+  }
+
+  /* Force display details for stamps and items */
+  .printable-receipt .print-hide,
+  .print-hide,
+  .print\:hidden {
+    display: none !important;
+    visibility: hidden !important;
+  }
+}
