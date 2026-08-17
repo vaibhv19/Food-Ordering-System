@@ -2,6 +2,8 @@
 
 The Tiffin Dispatch is the final IBM-PBEL submission project built for IBM Full Stack Web Development, Module IV (Advanced Frontend with React).
 
+**Live Deployment**: [https://food-ordering-system-ruddy-sigma.vercel.app/](https://food-ordering-system-ruddy-sigma.vercel.app/)
+
 ## What It Does
 This application simulates a restaurant ordering system. Users can:
 * Browse a cafe menu by food category
