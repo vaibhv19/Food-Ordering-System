@@ -20,7 +20,9 @@ export async function fetchCategories() {
     const res = await fetch(`${BASE_URL}/categories.php`);
     if (!res.ok) throw new Error('Network response was not ok');
     const data = await res.json();
-    return data.categories || [];
+    return (data.categories || []).filter(
+      (cat) => !cat.strCategory.toLowerCase().includes('beef')
+    );
   } catch (error) {
     console.error('Error fetching categories:', error);
     throw error;
@@ -35,7 +37,9 @@ export async function fetchMealsByCategory(category) {
     const res = await fetch(`${BASE_URL}/filter.php?c=${encodeURIComponent(category)}`);
     if (!res.ok) throw new Error('Network response was not ok');
     const data = await res.json();
-    return data.meals || [];
+    return (data.meals || []).filter(
+      (meal) => !meal.strMeal.toLowerCase().includes('beef')
+    );
   } catch (error) {
     console.error(`Error fetching meals for category ${category}:`, error);
     throw error;
