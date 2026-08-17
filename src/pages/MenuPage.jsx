@@ -67,13 +67,58 @@ export default function MenuPage() {
 
   return (
     <div className="p-4 md:p-8 flex flex-col gap-6">
-      <div>
-        <h2 className="font-playfair text-3xl md:text-4xl text-ink font-bold">
-          L'Étoile Monospaced Cafe Menu
-        </h2>
-        <p className="font-mono text-xs text-ink/60 mt-1 uppercase tracking-wider">
-          EST. 2026 // KITCHEN TICKETS AND SPECIALS
-        </p>
+      {/* Vintage Hero / Landing Cover */}
+      <div className="w-full border-4 border-double border-ink p-6 md:p-8 bg-paper-dark/25 relative flex flex-col items-center text-center gap-4 select-none">
+        {/* Corner ornaments */}
+        <div className="absolute top-2 left-2 font-mono text-[10px] text-ink/30">❖</div>
+        <div className="absolute top-2 right-2 font-mono text-[10px] text-ink/30">❖</div>
+        <div className="absolute bottom-2 left-2 font-mono text-[10px] text-ink/30">❖</div>
+        <div className="absolute bottom-2 right-2 font-mono text-[10px] text-ink/30">❖</div>
+
+        {/* Vintage Awning Top Banner */}
+        <div className="w-full h-3 flex mb-2 border-b border-ink/20">
+          {[...Array(24)].map((_, i) => (
+            <div 
+              key={i} 
+              className={`flex-1 h-full ${i % 2 === 0 ? 'bg-stamp-red/90' : 'bg-paper-dark'}`}
+              style={{ transform: 'skewX(-15deg)' }}
+            />
+          ))}
+        </div>
+
+        <div>
+          <span className="font-mono text-[10px] text-stamp-red uppercase tracking-widest font-bold">
+            • Vintage Culinary Chronicle •
+          </span>
+          <h2 className="font-elite text-4xl md:text-5xl lg:text-6xl text-ink font-bold tracking-tight uppercase mt-1">
+            L'Étoile Monospaced
+          </h2>
+          <p className="font-playfair text-lg md:text-xl text-ink/80 italic mt-1">
+            "Where Typewriter Keys Meet Culinary Feasts"
+          </p>
+        </div>
+
+        <div className="w-full max-w-lg border-t border-b border-dashed border-ink/30 py-3 my-1 font-mono text-xs text-ink/80 flex flex-col sm:flex-row justify-around gap-2">
+          <div>
+            <span className="text-[10px] text-ink/40 block">LOCATION</span>
+            <span className="font-bold">74 Monospace Blvd, Courier District</span>
+          </div>
+          <div className="border-r border-ink/10 hidden sm:block"></div>
+          <div>
+            <span className="text-[10px] text-ink/40 block">HOURS DEPT.</span>
+            <span className="font-bold">Daily 12:00 – 23:00</span>
+          </div>
+          <div className="border-r border-ink/10 hidden sm:block"></div>
+          <div>
+            <span className="text-[10px] text-ink/40 block">DISPATCH PH.</span>
+            <span className="font-bold">42-A-89</span>
+          </div>
+        </div>
+
+        {/* Vintage Stamp Logo decoration */}
+        <div className="absolute -top-3 right-8 md:right-12 border-2 border-dashed border-stamp-red/35 text-stamp-red/35 font-elite text-[9px] font-bold py-1 px-3 rotate-6 uppercase tracking-wider hidden sm:block">
+          APPROVED FOR DISPATCH
+        </div>
       </div>
 
       <CategoryTabs
