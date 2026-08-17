@@ -167,7 +167,7 @@ export default function MenuPage() {
         <div className="w-full max-w-lg border-t border-b border-dashed border-ink/30 py-3 my-1 font-mono text-xs text-ink/80 flex flex-col sm:flex-row justify-around gap-2">
           <div>
             <span className="text-[10px] text-ink/40 block">LOCATION</span>
-            <span className="font-bold">12, MG Road, Fort, Mumbai - 400001</span>
+            <span className="font-bold">Sector Alpha II, Greater Noida, Uttar Pradesh - 201308</span>
           </div>
           <div className="border-r border-ink/10 hidden sm:block"></div>
           <div>
@@ -177,7 +177,7 @@ export default function MenuPage() {
           <div className="border-r border-ink/10 hidden sm:block"></div>
           <div>
             <span className="text-[10px] text-ink/40 block">DISPATCH PH.</span>
-            <span className="font-bold">+91 22 2261 8989</span>
+            <span className="font-bold">+91 98123 45678</span>
           </div>
         </div>
 

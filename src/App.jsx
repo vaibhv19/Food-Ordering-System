@@ -58,13 +58,13 @@ export default function App() {
             
             <div className="flex flex-col gap-1.5">
               <span className="font-elite text-xs tracking-wider text-ink font-bold">THE TIFFIN DISPATCH</span>
-              <span>12, MG Road, Fort, Mumbai - 400001 // Dispatch Terminal #01</span>
+              <span>Sector Alpha II, Greater Noida, Uttar Pradesh - 201308 // Dispatch Terminal #01</span>
             </div>
 
             <div className="flex flex-wrap justify-center gap-x-6 gap-y-1 text-[9px] text-ink/40 border-y border-dashed border-ink/20 py-2.5 w-full">
               <span>HOURS: DAILY 12:00 – 23:00</span>
               <span>KITCHEN CLOSES: 22:30</span>
-              <span>TELEPHONE: +91 22 2261 8989</span>
+              <span>TELEPHONE: +91 98123 45678</span>
             </div>
 
             <p className="font-playfair text-xs italic text-ink/50 lowercase py-1 select-text">
