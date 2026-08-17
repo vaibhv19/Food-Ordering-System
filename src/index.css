@@ -79,10 +79,21 @@
 
 /* Print layout for clean ticket receipts */
 @media print {
-  body {
+  html, body {
     background: none !important;
     color: #1c1a17 !important;
     font-family: "Courier Prime", monospace !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+  }
+
+  #root, .min-h-screen, main {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: none !important;
   }
   
   /* Hide all elements on the page */
