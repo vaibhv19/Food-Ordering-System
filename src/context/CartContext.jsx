@@ -4,6 +4,15 @@ const CartContext = createContext();
 
 export function CartProvider({ children }) {
   const [cartItems, setCartItems] = useState([]);
+  const [favorites, setFavorites] = useState([]);
+
+  const toggleFavorite = (meal) => {
+    setFavorites((prev) => 
+      prev.some(m => m.idMeal === meal.idMeal)
+        ? prev.filter((m) => m.idMeal !== meal.idMeal)
+        : [...prev, meal]
+    );
+  };
 
   const addToCart = (meal, price) => {
     setCartItems((prevItems) => {
@@ -69,6 +78,8 @@ export function CartProvider({ children }) {
         clearCart,
         cartTotal,
         cartItemCount,
+        favorites,
+        toggleFavorite
       }}
     >
       {children}

@@ -51,15 +51,7 @@ export default function MenuPage() {
 
   const [activePriceTier, setActivePriceTier] = useState(null);
   const [activeDietFilter, setActiveDietFilter] = useState(null);
-  const [favorites, setFavorites] = useState([]);
-
-  const toggleFavorite = (meal) => {
-    setFavorites((prev) => 
-      prev.some(m => m.idMeal === meal.idMeal)
-        ? prev.filter((m) => m.idMeal !== meal.idMeal)
-        : [...prev, meal]
-    );
-  };
+  const { addToCart, favorites, toggleFavorite } = useCart();
 
   useEffect(() => {
     if (activeCategory !== '★ SAVED LEDGER') {
@@ -121,7 +113,7 @@ export default function MenuPage() {
     return matchesSearch && matchesPrice && matchesDiet;
   });
 
-  const { addToCart } = useCart();
+  // Consumed from useCart() at top of component
 
   const handleSelectMeal = (idMeal) => {
     setSelectedMealId(idMeal);
