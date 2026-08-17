@@ -52,8 +52,31 @@ export default function App() {
         </main>
 
         {/* Footer */}
-        <footer className="border-t border-ink/10 py-6 px-4 font-mono text-[10px] text-ink/40 text-center uppercase tracking-widest">
-          Syllabus Project // IBM Full Stack Web Dev - Module IV // Simulated Restaurant Ticket
+        <footer className="border-t-2 border-double border-ink/30 mt-auto bg-paper-dark/15 select-none print:hidden">
+          <div className="max-w-4xl mx-auto py-8 px-4 md:px-8 flex flex-col items-center text-center gap-4 font-mono text-[10px] text-ink/60 uppercase">
+            <div className="w-full h-1 border-t border-dashed border-ink/10" />
+            
+            <div className="flex flex-col gap-1.5">
+              <span className="font-elite text-xs tracking-wider text-ink font-bold">L'ÉTOILE MONOSPACED</span>
+              <span>74 Monospace Blvd, Courier District, Dispatch Terminal #01</span>
+            </div>
+
+            <div className="flex flex-wrap justify-center gap-x-6 gap-y-1 text-[9px] text-ink/40 border-y border-dashed border-ink/20 py-2.5 w-full">
+              <span>HOURS: DAILY 12:00 – 23:00</span>
+              <span>KITCHEN CLOSES: 22:30</span>
+              <span>TELEPHONE: 42-A-89</span>
+            </div>
+
+            <p className="font-playfair text-xs italic text-ink/50 lowercase py-1 select-text">
+              "we thank you for your patronage. pleasure in taste is a chronicle of life."
+            </p>
+
+            <div className="w-full h-1 border-t border-dashed border-ink/10" />
+
+            <span className="text-[8px] text-ink/30 tracking-widest pt-2">
+              Syllabus Project // IBM Full Stack Web Dev - Module IV // Simulated Restaurant Ticket
+            </span>
+          </div>
         </footer>
 
         {/* Cart Drawer */}
