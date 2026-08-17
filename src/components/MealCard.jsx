@@ -1,14 +1,33 @@
 import React from 'react';
 import { Plus } from 'lucide-react';
 import { mockPriceFromId } from '../api/meals';
+import { useCart } from '../context/CartContext';
 
-export default function MealCard({ meal, onSelectMeal, onAddToCart, isFavorite, onToggleFavorite }) {
+export default function MealCard({ meal, onSelectMeal, isFavorite, onToggleFavorite }) {
   const price = mockPriceFromId(meal.idMeal);
   const isFeatured = parseInt(meal.idMeal, 10) % 4 === 0;
+  const { cartItems, addToCart, updateQuantity, removeFromCart } = useCart();
 
-  const handleAddToCart = (e) => {
+  const cartItem = cartItems.find((item) => item.idMeal === meal.idMeal);
+  const quantity = cartItem ? cartItem.quantity : 0;
+
+  const handleInitialAdd = (e) => {
     e.stopPropagation();
-    onAddToCart(meal, price);
+    addToCart(meal, price);
+  };
+
+  const handleIncrement = (e) => {
+    e.stopPropagation();
+    updateQuantity(meal.idMeal, 1);
+  };
+
+  const handleDecrement = (e) => {
+    e.stopPropagation();
+    if (quantity === 1) {
+      removeFromCart(meal.idMeal);
+    } else {
+      updateQuantity(meal.idMeal, -1);
+    }
   };
 
   const handleToggleFavorite = (e) => {
@@ -101,14 +120,39 @@ export default function MealCard({ meal, onSelectMeal, onAddToCart, isFavorite, 
               ₹{price}
             </span>
 
-            <button
-              onClick={handleAddToCart}
-              className="border-2 border-stamp-red text-stamp-red hover:bg-stamp-red hover:text-white px-3.5 py-1 text-xs font-mono uppercase tracking-wider transition-all duration-150 stamp-btn flex items-center gap-1.5 focus-visible:ring-2 focus-visible:ring-stamp-red bg-white font-bold rounded-none"
-              aria-label={`Add ${meal.strMeal} to cart`}
-            >
-              <Plus size={12} />
-              ADD
-            </button>
+            {quantity === 0 ? (
+              <button
+                onClick={handleInitialAdd}
+                className="border-2 border-stamp-red text-stamp-red hover:bg-stamp-red hover:text-white px-3.5 py-1 text-xs font-mono uppercase tracking-wider transition-all duration-150 stamp-btn flex items-center gap-1.5 focus-visible:ring-2 focus-visible:ring-stamp-red bg-white font-bold rounded-none"
+                aria-label={`Add ${meal.strMeal} to cart`}
+              >
+                <Plus size={12} />
+                ADD
+              </button>
+            ) : (
+              <div 
+                className="flex items-center border-2 border-stamp-red bg-white font-mono rounded-none overflow-hidden transition-all duration-150 focus-within:ring-2 focus-within:ring-stamp-red h-[28px]"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <button
+                  onClick={handleDecrement}
+                  className="px-2.5 h-full flex items-center justify-center hover:bg-stamp-red hover:text-white border-r-2 border-stamp-red font-bold text-stamp-red active:bg-ink focus-visible:bg-stamp-red focus-visible:text-white focus-visible:outline-none transition-colors w-8"
+                  aria-label={`Decrease quantity of ${meal.strMeal} by one`}
+                >
+                  −
+                </button>
+                <span className="px-2 font-bold text-ink text-xs select-none min-w-[20px] text-center" aria-live="polite">
+                  {quantity}
+                </span>
+                <button
+                  onClick={handleIncrement}
+                  className="px-2.5 h-full flex items-center justify-center hover:bg-stamp-red hover:text-white border-l-2 border-stamp-red font-bold text-stamp-red active:bg-ink focus-visible:bg-stamp-red focus-visible:text-white focus-visible:outline-none transition-colors w-8"
+                  aria-label={`Increase quantity of ${meal.strMeal} by one`}
+                >
+                  +
+                </button>
+              </div>
+            )}
           </div>
         </div>
 
