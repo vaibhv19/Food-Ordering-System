@@ -104,12 +104,12 @@ export default function CartDrawer({ isOpen, onClose }) {
                         {item.strMeal}
                       </span>
                       <span className="font-bold shrink-0">
-                        ${(item.price * item.quantity).toFixed(2)}
+                        ₹{item.price * item.quantity}
                       </span>
                     </div>
 
                     <div className="flex justify-between items-center text-[10px] text-ink/50 mt-1">
-                      <span>{item.quantity} x ${item.price.toFixed(2)}</span>
+                      <span>{item.quantity} x ₹{item.price}</span>
                       <div className="flex items-center gap-2">
                         {/* Adjust quantities */}
                         <div className="flex items-center border-2 border-ink bg-white font-mono rounded-none">
@@ -146,16 +146,16 @@ export default function CartDrawer({ isOpen, onClose }) {
               <div className="mt-8 border-t border-ink pt-3 font-mono">
                 <div className="flex justify-between font-bold text-[11px] uppercase">
                   <span>SUBTOTAL CHARGES</span>
-                  <span>${cartTotal.toFixed(2)}</span>
+                  <span>₹{cartTotal}</span>
                 </div>
                 <div className="flex justify-between text-[9px] text-ink/40 mt-0.5 uppercase">
                   <span>TAX (SIMULATED 0%)</span>
-                  <span>$0.00</span>
+                  <span>₹0</span>
                 </div>
                 <p className="text-[8px] text-ink/30 my-1.5">=============================</p>
                 <div className="flex justify-between font-bold text-xs text-stamp-red uppercase">
                   <span>TOTAL BILL DUE</span>
-                  <span>${cartTotal.toFixed(2)}</span>
+                  <span>₹{cartTotal}</span>
                 </div>
                 <p className="text-[8px] text-ink/30 my-1.5">=============================</p>
               </div>

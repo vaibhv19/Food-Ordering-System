@@ -123,7 +123,7 @@ export default function MealDetailModal({ mealId, onClose, onAddToCart, price })
                   {meal.strMeal}
                 </h2>
                 <p className="font-mono text-xs text-ink font-semibold mt-1">
-                  PRESET VALUE: <span className="text-sm font-bold text-stamp-green">${price.toFixed(2)}</span>
+                  PRESET VALUE: <span className="text-sm font-bold text-stamp-green">₹{price}</span>
                 </p>
               </div>
               <button 
@@ -190,7 +190,7 @@ export default function MealDetailModal({ mealId, onClose, onAddToCart, price })
                   }}
                   className="px-4 py-2 border-2 border-stamp-red bg-stamp-red text-white hover:bg-ink hover:border-ink transition-colors font-mono text-xs uppercase tracking-wider stamp-btn focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-stamp-red font-bold rounded-none"
                 >
-                  [ ADD TO CHECK: ${price.toFixed(2)} ]
+                  [ ADD TO CHECK: ₹{price} ]
                 </button>
                 <button
                   onClick={onClose}

@@ -87,19 +87,11 @@ export default function MenuPage() {
     return () => clearTimeout(handler);
   }, [searchQuery]);
 
-  const isINR = mockPriceFromId('52772') > 50;
-  
-  const priceTiers = isINR 
-    ? [
-        { id: 'low', label: 'Under ₹300', match: (p) => p < 300 },
-        { id: 'mid', label: '₹300 – ₹500', match: (p) => p >= 300 && p <= 500 },
-        { id: 'high', label: 'Over ₹500', match: (p) => p > 500 },
-      ]
-    : [
-        { id: 'low', label: 'Under $15', match: (p) => p < 15 },
-        { id: 'mid', label: '$15 – $25', match: (p) => p >= 15 && p <= 25 },
-        { id: 'high', label: 'Over $25', match: (p) => p > 25 },
-      ];
+  const priceTiers = [
+    { id: 'low', label: 'Under ₹300', match: (p) => p < 300 },
+    { id: 'mid', label: '₹300 – ₹500', match: (p) => p >= 300 && p <= 500 },
+    { id: 'high', label: 'Over ₹500', match: (p) => p > 500 },
+  ];
 
   const dietFilters = [
     { id: 'veg', label: 'Vegetarian', match: (meal) => {

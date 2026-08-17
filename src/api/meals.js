@@ -1,15 +1,11 @@
 const BASE_URL = 'https://www.themealdb.com/api/json/v1/1';
 
-/**
- * Deterministically generates a stable price for a meal based on its ID.
- * Returns a number like 14.99.
- */
 export function mockPriceFromId(idMeal) {
   const id = parseInt(idMeal, 10) || 52772;
-  // Deterministic spread between $6.99 and $29.99
-  const hash = (id * 37) % 24; // 0 to 23
-  const price = 6.99 + hash + ((id % 10) / 10);
-  return Number(price.toFixed(2));
+  // Deterministic spread between ₹150 and ₹650
+  const hash = (id * 37) % 25; // 0 to 24
+  const price = 150 + hash * 20; // ₹150 to ₹630
+  return price;
 }
 
 /**

@@ -119,7 +119,7 @@ export default function CheckoutPage() {
               {orderDetails.items.map((item) => (
                 <div key={item.idMeal} className="flex justify-between border-b border-dashed border-ink/10 pb-1">
                   <span>{item.quantity} x {item.strMeal}</span>
-                  <span className="font-bold">${(item.price * item.quantity).toFixed(2)}</span>
+                  <span className="font-bold">₹{item.price * item.quantity}</span>
                 </div>
               ))}
             </div>
@@ -128,7 +128,7 @@ export default function CheckoutPage() {
             <div className="border-t border-ink pt-3 mt-1">
               <div className="flex justify-between font-bold text-xs uppercase text-stamp-red">
                 <span>TOTAL PAID (SIMULATED)</span>
-                <span>${orderDetails.total.toFixed(2)}</span>
+                <span>₹{orderDetails.total}</span>
               </div>
               <p className="text-[8px] text-ink/30 my-1">==================================</p>
             </div>
@@ -345,7 +345,7 @@ export default function CheckoutPage() {
                   {item.strMeal} (x{item.quantity})
                 </span>
                 <span className="font-bold shrink-0">
-                  ${(item.price * item.quantity).toFixed(2)}
+                  ₹{item.price * item.quantity}
                 </span>
               </div>
             ))}
@@ -354,7 +354,7 @@ export default function CheckoutPage() {
           <div className="border-t border-ink pt-3 mt-4">
             <div className="flex justify-between font-bold text-xs uppercase">
               <span>TOTAL DUE</span>
-              <span className="text-stamp-red font-bold">${cartTotal.toFixed(2)}</span>
+              <span className="text-stamp-red font-bold">₹{cartTotal}</span>
             </div>
             <p className="text-[8px] text-ink/30 my-1">=============================</p>
           </div>

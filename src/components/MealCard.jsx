@@ -38,7 +38,7 @@ export default function MealCard({ meal, onSelectMeal, onAddToCart, isFavorite, 
       }}
       tabIndex={0}
       role="button"
-      aria-label={`${isFeatured ? 'Signature Dish: ' : ''}${meal.strMeal}, Price: $${price.toFixed(2)}. Click for details and ingredients.`}
+      aria-label={`${isFeatured ? 'Signature Dish: ' : ''}${meal.strMeal}, Price: ₹${price}. Click for details and ingredients.`}
       onKeyDown={handleKeyDown}
     >
       {/* Featured Header Stamp */}
@@ -98,7 +98,7 @@ export default function MealCard({ meal, onSelectMeal, onAddToCart, isFavorite, 
           {/* Footer detailing */}
           <div className="mt-4 flex items-center justify-between border-t-2 border-dashed border-ink/10 pt-3">
             <span className="font-mono text-sm font-bold text-ink flex items-center gap-1">
-              ${price.toFixed(2)}
+              ₹{price}
             </span>
 
             <button
