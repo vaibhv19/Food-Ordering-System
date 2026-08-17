@@ -44,7 +44,7 @@ export default function App() {
         </header>
 
         {/* Main content */}
-        <main className="flex-1 flex flex-col">
+        <main className={`flex-1 flex flex-col ${cartItemCount > 0 ? 'pb-24' : ''}`}>
           <Routes>
             <Route path="/" element={<MenuPage />} />
             <Route path="/checkout" element={<CheckoutPage />} />
