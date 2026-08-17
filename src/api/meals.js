@@ -1,5 +1,10 @@
 const BASE_URL = 'https://www.themealdb.com/api/json/v1/1';
 
+/**
+ * Simulated price generation helper since TheMealDB does not supply price points.
+ * Generates a deterministic simulated price in INR (₹150 to ₹630) based on the meal ID
+ * for demonstration, styling, and checkout layout evaluation.
+ */
 export function mockPriceFromId(idMeal) {
   const id = parseInt(idMeal, 10) || 52772;
   // Deterministic spread between ₹150 and ₹650
@@ -7,6 +12,7 @@ export function mockPriceFromId(idMeal) {
   const price = 150 + hash * 20; // ₹150 to ₹630
   return price;
 }
+
 
 /**
  * Fetches all meal categories.
