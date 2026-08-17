@@ -91,7 +91,7 @@ export default function MealDetailModal({ mealId, onClose, onAddToCart, price })
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-title"
-        className="w-full max-w-2xl bg-paper-light border-4 border-ink shadow-2xl p-6 relative max-h-[85vh] overflow-y-auto flex flex-col justify-between transition-transform duration-300 scale-100"
+        className="w-full max-w-2xl bg-paper-light border-4 border-ink shadow-[12px_12px_0px_0px_rgba(28,26,23,0.25)] p-6 relative max-h-[85vh] overflow-y-auto flex flex-col justify-between transition-transform duration-300 scale-100 rounded-none"
       >
         {/* Tear border decoration */}
         <div className="absolute top-0 left-0 right-0 h-1 bg-dashed border-t border-ink/20" />
@@ -105,7 +105,7 @@ export default function MealDetailModal({ mealId, onClose, onAddToCart, price })
             <p className="font-bold">❌ {error || 'Recipe detail not found.'}</p>
             <button 
               onClick={onClose}
-              className="px-4 py-1.5 bg-ink text-paper hover:bg-stamp-red hover:text-white uppercase tracking-wider text-[10px]"
+              className="px-4 py-1.5 border-2 border-ink bg-ink text-paper hover:bg-stamp-red hover:border-stamp-red hover:text-white uppercase tracking-wider text-[10px] font-bold"
             >
               [ DISMISS TICKET ]
             </button>
@@ -140,7 +140,7 @@ export default function MealDetailModal({ mealId, onClose, onAddToCart, price })
               
               {/* Polaroid Frame */}
               <div className="w-full md:w-5/12 flex-shrink-0">
-                <div className="bg-white p-2.5 border border-ink/10 shadow-sm -rotate-1">
+                <div className="bg-white p-2.5 border-2 border-ink/15 shadow-[4px_4px_0px_0px_rgba(28,26,23,0.06)] -rotate-1">
                   <img 
                     src={meal.strMealThumb} 
                     alt={meal.strMeal}
@@ -153,7 +153,7 @@ export default function MealDetailModal({ mealId, onClose, onAddToCart, price })
               </div>
 
               {/* Ingredients */}
-              <div className="flex-1 bg-white bg-opacity-30 p-4 border border-ink/5">
+              <div className="flex-1 bg-white bg-opacity-30 p-4 border-2 border-ink/10 shadow-[4px_4px_0px_0px_rgba(28,26,23,0.04)]">
                 <h4 className="font-elite text-xs text-stamp-red uppercase font-semibold mb-2">
                   // Ingredient Index
                 </h4>
@@ -168,7 +168,7 @@ export default function MealDetailModal({ mealId, onClose, onAddToCart, price })
             </div>
 
             {/* Cooking Instructions */}
-            <div className="bg-white bg-opacity-30 p-4 border border-ink/5">
+            <div className="bg-white bg-opacity-30 p-4 border-2 border-ink/10 shadow-[4px_4px_0px_0px_rgba(28,26,23,0.04)]">
               <h4 className="font-elite text-xs text-stamp-red uppercase font-semibold mb-2">
                 // Preparation Script
               </h4>
@@ -188,13 +188,13 @@ export default function MealDetailModal({ mealId, onClose, onAddToCart, price })
                     onAddToCart(meal, price);
                     onClose();
                   }}
-                  className="px-4 py-2 bg-stamp-red text-white hover:bg-ink transition-colors font-mono text-xs uppercase tracking-wider stamp-btn focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-stamp-red"
+                  className="px-4 py-2 border-2 border-stamp-red bg-stamp-red text-white hover:bg-ink hover:border-ink transition-colors font-mono text-xs uppercase tracking-wider stamp-btn focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-stamp-red font-bold rounded-none"
                 >
                   [ ADD TO CHECK: ${price.toFixed(2)} ]
                 </button>
                 <button
                   onClick={onClose}
-                  className="px-4 py-2 border border-ink/20 hover:border-ink font-mono text-xs uppercase tracking-wider transition-colors"
+                  className="px-4 py-2 border-2 border-ink hover:bg-ink hover:text-paper font-mono text-xs uppercase tracking-wider transition-colors font-bold rounded-none"
                 >
                   CLOSE
                 </button>

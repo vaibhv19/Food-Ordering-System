@@ -58,7 +58,7 @@ export default function CartDrawer({ isOpen, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-label="Active food ordering slip drawer"
-        className="w-full max-w-sm bg-paper-light border-l-4 border-ink shadow-2xl flex flex-col h-full relative"
+        className="w-full max-w-sm bg-paper-light border-l-4 border-ink shadow-[-8px_0px_0px_0px_rgba(28,26,23,0.15)] flex flex-col h-full relative rounded-none"
       >
         {/* Header toolbar */}
         <div className="p-4 border-b border-ink/10 flex items-center justify-between font-mono bg-paper">
@@ -112,10 +112,10 @@ export default function CartDrawer({ isOpen, onClose }) {
                       <span>{item.quantity} x ${item.price.toFixed(2)}</span>
                       <div className="flex items-center gap-2">
                         {/* Adjust quantities */}
-                        <div className="flex items-center border border-ink/20 bg-white">
+                        <div className="flex items-center border-2 border-ink bg-white font-mono rounded-none">
                           <button
                             onClick={() => updateQuantity(item.idMeal, -1)}
-                            className="px-2 py-0.5 hover:bg-paper-dark hover:text-stamp-red border-r border-ink/20 font-bold"
+                            className="px-2 py-0.5 hover:bg-paper-dark hover:text-stamp-red border-r-2 border-ink font-bold active:bg-ink active:text-white"
                             aria-label={`Decrease ${item.strMeal} quantity by one`}
                           >
                             -
@@ -123,7 +123,7 @@ export default function CartDrawer({ isOpen, onClose }) {
                           <span className="px-1.5 font-bold text-ink">{item.quantity}</span>
                           <button
                             onClick={() => updateQuantity(item.idMeal, 1)}
-                            className="px-2 py-0.5 hover:bg-paper-dark hover:text-stamp-green font-bold"
+                            className="px-2 py-0.5 hover:bg-paper-dark hover:text-stamp-green font-bold active:bg-ink active:text-white"
                             aria-label={`Increase ${item.strMeal} quantity by one`}
                           >
                             +
@@ -166,11 +166,11 @@ export default function CartDrawer({ isOpen, onClose }) {
 
         {/* Jagged bottom checkout launcher */}
         {cartItems.length > 0 && (
-          <div className="p-4 border-t border-ink/10 bg-paper receipt-jagged relative pb-8">
+          <div className="p-4 border-t border-ink/10 bg-paper receipt-jagged relative pb-8 rounded-none">
             <Link
               to="/checkout"
               onClick={onClose}
-              className="w-full flex items-center justify-center gap-2 py-3 bg-stamp-red text-white hover:bg-ink hover:text-white transition-all duration-150 font-mono text-xs uppercase tracking-wider font-bold stamp-btn focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-stamp-red"
+              className="w-full flex items-center justify-center gap-2 py-3 border-2 border-stamp-red bg-stamp-red text-white hover:bg-ink hover:border-ink hover:text-white transition-all duration-150 font-mono text-xs uppercase tracking-wider font-bold stamp-btn focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-stamp-red rounded-none"
             >
               PROCEED TO GUEST CHECK
               <ChevronRight size={14} />

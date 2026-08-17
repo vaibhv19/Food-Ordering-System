@@ -51,7 +51,7 @@ export default function CheckoutPage() {
   if (isPlaced && orderDetails) {
     return (
       <div className="p-4 md:p-8 flex flex-col items-center justify-center max-w-lg mx-auto">
-        <div className="w-full bg-white border-4 border-ink shadow-2xl p-6 relative flex flex-col gap-6 select-text">
+        <div className="w-full bg-white border-4 border-ink shadow-[12px_12px_0px_0px_rgba(28,26,23,0.15)] p-6 relative flex flex-col gap-6 select-text rounded-none">
           <div className="absolute top-0 left-0 right-0 h-1 bg-dashed border-t border-ink/20" />
 
           {/* Success Banner */}
@@ -126,7 +126,7 @@ export default function CheckoutPage() {
           <div className="border-t border-ink/10 pt-4 text-center">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 px-4 py-2 border border-ink text-ink font-mono text-xs uppercase tracking-wider hover:bg-ink hover:text-paper transition-all focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-stamp-red"
+              className="inline-flex items-center gap-2 px-4 py-2 border-2 border-ink text-ink font-mono text-xs uppercase tracking-wider hover:bg-ink hover:text-paper transition-all focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-stamp-red font-bold rounded-none"
             >
               <ArrowLeft size={12} />
               Return to Cafe Menu
@@ -176,7 +176,7 @@ export default function CheckoutPage() {
         {/* Checkout Form */}
         <form 
           onSubmit={handlePlaceOrder}
-          className="w-full md:w-3/5 bg-white border border-ink/10 shadow-sm p-6 flex flex-col gap-4 rounded-none"
+          className="w-full md:w-3/5 bg-white border-2 border-ink shadow-[6px_6px_0px_0px_rgba(28,26,23,0.15)] p-6 flex flex-col gap-4 rounded-none"
         >
           <h3 className="font-elite text-xs text-stamp-red uppercase font-semibold border-b border-ink/10 pb-2">
             // Guest Particulars
@@ -193,7 +193,7 @@ export default function CheckoutPage() {
               value={form.name}
               onChange={handleInputChange}
               placeholder="e.g. Jane Doe"
-              className={`w-full px-3 py-2 border font-mono text-xs focus-visible:ring-2 focus-visible:ring-stamp-red outline-none rounded-none ${
+              className={`w-full px-3 py-2 border-2 font-mono text-xs focus-visible:ring-2 focus-visible:ring-stamp-red outline-none rounded-none ${
                 errors.name ? 'border-stamp-red bg-stamp-red/5' : 'border-ink/20'
               }`}
             />
@@ -213,7 +213,7 @@ export default function CheckoutPage() {
               value={form.tableOrAddress}
               onChange={handleInputChange}
               placeholder="e.g. Table #01, or 456 College Ave"
-              className={`w-full px-3 py-2 border font-mono text-xs focus-visible:ring-2 focus-visible:ring-stamp-red outline-none rounded-none ${
+              className={`w-full px-3 py-2 border-2 font-mono text-xs focus-visible:ring-2 focus-visible:ring-stamp-red outline-none rounded-none ${
                 errors.tableOrAddress ? 'border-stamp-red' : 'border-ink/20'
               }`}
             />
@@ -233,7 +233,7 @@ export default function CheckoutPage() {
               onChange={handleInputChange}
               rows={3}
               placeholder="e.g. No dairy, extra spicy, paper cup, etc..."
-              className="w-full px-3 py-2 border border-ink/20 font-mono text-xs focus-visible:ring-2 focus-visible:ring-stamp-red outline-none rounded-none"
+              className="w-full px-3 py-2 border-2 border-ink/20 font-mono text-xs focus-visible:ring-2 focus-visible:ring-stamp-red outline-none rounded-none focus:border-ink"
             />
           </div>
 
@@ -246,14 +246,14 @@ export default function CheckoutPage() {
 
           <button
             type="submit"
-            className="w-full py-3 bg-stamp-red hover:bg-ink text-white font-mono text-xs uppercase tracking-wider font-bold stamp-btn focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-stamp-red"
+            className="w-full py-3 border-2 border-stamp-red bg-stamp-red hover:bg-ink hover:border-ink text-white font-mono text-xs uppercase tracking-wider font-bold stamp-btn focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-stamp-red rounded-none"
           >
             [ SUBMIT SIMULATED TICKET ]
           </button>
         </form>
 
         {/* Guest Check Invoice copy */}
-        <div className="w-full md:w-2/5 bg-paper-light border-2 border-ink shadow-md p-5 font-mono text-xs flex flex-col gap-4">
+        <div className="w-full md:w-2/5 bg-paper-light border-2 border-ink shadow-[6px_6px_0px_0px_rgba(28,26,23,0.1)] p-5 font-mono text-xs flex flex-col gap-4 rounded-none">
           <div className="text-center">
             <h3 className="font-elite text-sm uppercase font-bold text-ink">BILL TICKET TOTAL</h3>
             <p className="text-[10px] text-ink/50">L'ÉTOILE MONOSPACED CAFE</p>
