@@ -54,6 +54,19 @@ export default function MenuPage() {
   }, [activeCategory]);
 
   const [selectedMealId, setSelectedMealId] = useState(null);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [debouncedQuery, setDebouncedQuery] = useState('');
+
+  useEffect(() => {
+    const handler = setTimeout(() => {
+      setDebouncedQuery(searchQuery);
+    }, 250);
+    return () => clearTimeout(handler);
+  }, [searchQuery]);
+
+  const filteredMeals = meals.filter((meal) =>
+    meal.strMeal.toLowerCase().includes(debouncedQuery.toLowerCase())
+  );
 
   const { addToCart } = useCart();
 
@@ -129,14 +142,46 @@ export default function MenuPage() {
         error={categoriesError}
         onRetry={loadCategories}
       />
+
+      {/* Search Ledger */}
+      <div className="w-full bg-white border-2 border-ink p-4 flex flex-col sm:flex-row items-center gap-3 shadow-[4px_4px_0px_0px_rgba(28,26,23,0.08)] select-none">
+        <label htmlFor="search" className="font-mono text-[10px] font-bold text-stamp-red uppercase shrink-0">
+          // LEDGER SEARCH INDEX:
+        </label>
+        <div className="relative w-full flex-1">
+          <input
+            type="text"
+            id="search"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Type keywords (e.g. Pasta, Soup, Cake) to filter kitchen slips..."
+            className="w-full bg-paper-light border-2 border-ink/30 focus:border-ink font-mono text-xs px-3 py-1.5 outline-none focus-visible:ring-2 focus-visible:ring-stamp-red rounded-none"
+          />
+          {searchQuery && (
+            <button
+              onClick={() => setSearchQuery('')}
+              className="absolute right-3 top-1/2 -translate-y-1/2 font-mono text-[10px] text-ink/40 hover:text-stamp-red font-bold"
+              aria-label="Clear search input"
+            >
+              [X]
+            </button>
+          )}
+        </div>
+        {searchQuery !== debouncedQuery && (
+          <span className="font-mono text-[9px] text-stamp-green animate-pulse shrink-0">
+            [ INDEXING... ]
+          </span>
+        )}
+      </div>
       
       <MenuGrid
-        meals={meals}
+        meals={filteredMeals}
         loading={mealsLoading}
         error={mealsError}
         onSelectMeal={handleSelectMeal}
         onAddToCart={handleAddToCart}
         onRetry={() => loadMeals(activeCategory)}
+        searchActive={debouncedQuery.trim() !== ''}
       />
 
       {selectedMealId && (

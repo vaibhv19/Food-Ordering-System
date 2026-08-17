@@ -7,7 +7,8 @@ export default function MenuGrid({
   error, 
   onSelectMeal, 
   onAddToCart, 
-  onRetry 
+  onRetry,
+  searchActive 
 }) {
   if (loading) {
     return (
@@ -35,8 +36,16 @@ export default function MenuGrid({
   }
 
   if (meals.length === 0) {
+    if (searchActive) {
+      return (
+        <div className="py-16 text-center font-mono text-xs text-stamp-red border-2 border-dashed border-stamp-red/30 p-8 bg-stamp-red/5 select-none rounded-none w-full">
+          <p className="font-bold">🔍 NO DISHES MATCHED YOUR SEARCH KEYWORDS</p>
+          <p className="text-[10px] text-ink/60 mt-1 uppercase">Try typing a different name or browse other categories.</p>
+        </div>
+      );
+    }
     return (
-      <div className="py-24 text-center font-mono text-xs text-ink/40 border border-dashed border-ink/10 rounded-sm">
+      <div className="py-24 text-center font-mono text-xs text-ink/40 border border-dashed border-ink/10 rounded-none">
         [ NO DISHES CURRENTLY REGISTERED FOR THIS CATEGORY ]
       </div>
     );
