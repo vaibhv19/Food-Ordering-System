@@ -2,13 +2,18 @@ import React from 'react';
 import { Plus } from 'lucide-react';
 import { mockPriceFromId } from '../api/meals';
 
-export default function MealCard({ meal, onSelectMeal, onAddToCart }) {
+export default function MealCard({ meal, onSelectMeal, onAddToCart, isFavorite, onToggleFavorite }) {
   const price = mockPriceFromId(meal.idMeal);
   const isFeatured = parseInt(meal.idMeal, 10) % 4 === 0;
 
   const handleAddToCart = (e) => {
     e.stopPropagation();
     onAddToCart(meal, price);
+  };
+
+  const handleToggleFavorite = (e) => {
+    e.stopPropagation();
+    onToggleFavorite(meal);
   };
 
   const handleKeyDown = (e) => {
@@ -50,6 +55,19 @@ export default function MealCard({ meal, onSelectMeal, onAddToCart }) {
         <div className={`bg-paper-light p-2 border-2 border-ink/10 mb-3 shadow-inner relative overflow-hidden flex-shrink-0 ${
           isFeatured ? 'md:w-[45%] md:mb-0 md:flex md:items-center md:justify-center' : 'w-full'
         }`}>
+          {/* Wax seal / postage stamp favorite button */}
+          <button
+            onClick={handleToggleFavorite}
+            className={`absolute top-4 right-4 w-7 h-7 rounded-full flex items-center justify-center font-elite text-xs transition-all duration-150 focus-visible:ring-2 focus-visible:ring-stamp-red border-2 z-20 ${
+              isFavorite
+                ? 'bg-stamp-red text-paper border-double border-4 border-paper shadow-[2px_2px_0px_rgba(28,26,23,0.3)] hover:scale-105 rotate-3 font-bold'
+                : 'bg-white/90 text-ink/30 border-dashed border-ink/30 hover:border-ink hover:text-ink hover:scale-105 hover:bg-white'
+            }`}
+            aria-label={isFavorite ? `Remove ${meal.strMeal} from saved ledger` : `Save ${meal.strMeal} to saved ledger`}
+          >
+            ★
+          </button>
+
           <img
             src={meal.strMealThumb}
             alt={meal.strMeal}

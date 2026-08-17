@@ -8,7 +8,10 @@ export default function MenuGrid({
   onSelectMeal, 
   onAddToCart, 
   onRetry,
-  searchActive 
+  searchActive,
+  favorites = [],
+  onToggleFavorite,
+  isFavoritesView
 }) {
   if (loading) {
     return (
@@ -36,6 +39,14 @@ export default function MenuGrid({
   }
 
   if (meals.length === 0) {
+    if (isFavoritesView) {
+      return (
+        <div className="py-24 text-center font-mono text-xs text-stamp-red border-2 border-dashed border-stamp-red/30 p-12 bg-stamp-red/5 select-none rounded-none w-full flex flex-col items-center gap-2">
+          <p className="font-bold uppercase text-sm">★ SAVED JOURNAL IS EMPTY ★</p>
+          <p className="text-[10px] text-ink/50 uppercase">Click the star button on any dish card to bookmark your favorites.</p>
+        </div>
+      );
+    }
     if (searchActive) {
       return (
         <div className="py-16 text-center font-mono text-xs text-stamp-red border-2 border-dashed border-stamp-red/30 p-8 bg-stamp-red/5 select-none rounded-none w-full">
@@ -59,6 +70,8 @@ export default function MenuGrid({
           meal={meal}
           onSelectMeal={onSelectMeal}
           onAddToCart={onAddToCart}
+          isFavorite={favorites.some(f => f.idMeal === meal.idMeal)}
+          onToggleFavorite={onToggleFavorite}
         />
       ))}
     </div>

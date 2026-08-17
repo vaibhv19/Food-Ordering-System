@@ -51,13 +51,30 @@ export default function MenuPage() {
 
   const [activePriceTier, setActivePriceTier] = useState(null);
   const [activeDietFilter, setActiveDietFilter] = useState(null);
+  const [favorites, setFavorites] = useState([]);
+
+  const toggleFavorite = (meal) => {
+    setFavorites((prev) => 
+      prev.some(m => m.idMeal === meal.idMeal)
+        ? prev.filter((m) => m.idMeal !== meal.idMeal)
+        : [...prev, meal]
+    );
+  };
 
   useEffect(() => {
-    setSearchQuery('');
-    setActivePriceTier(null);
-    setActiveDietFilter(null);
-    loadMeals(activeCategory);
+    if (activeCategory !== '★ SAVED LEDGER') {
+      setSearchQuery('');
+      setActivePriceTier(null);
+      setActiveDietFilter(null);
+      loadMeals(activeCategory);
+    }
   }, [activeCategory]);
+
+  useEffect(() => {
+    if (activeCategory === '★ SAVED LEDGER') {
+      setMeals(favorites);
+    }
+  }, [favorites, activeCategory]);
 
   const [selectedMealId, setSelectedMealId] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
@@ -179,7 +196,7 @@ export default function MenuPage() {
       </div>
 
       <CategoryTabs
-        categories={categories}
+        categories={categories.length > 0 ? [...categories, { idCategory: 'fav', strCategory: '★ SAVED LEDGER' }] : []}
         activeCategory={activeCategory}
         onSelectCategory={setActiveCategory}
         loading={categoriesLoading}
@@ -284,6 +301,9 @@ export default function MenuPage() {
         onAddToCart={handleAddToCart}
         onRetry={() => loadMeals(activeCategory)}
         searchActive={debouncedQuery.trim() !== '' || activePriceTier !== null || activeDietFilter !== null}
+        favorites={favorites}
+        onToggleFavorite={toggleFavorite}
+        isFavoritesView={activeCategory === '★ SAVED LEDGER'}
       />
 
       {selectedMealId && (
