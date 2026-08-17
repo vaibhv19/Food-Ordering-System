@@ -11,6 +11,16 @@ export function mockPriceFromId(idMeal) {
 /**
  * Fetches all meal categories.
  */
+const INGREDIENT_BLACKLIST = [
+  '52875', '53455', '53549', '52832', '52996', '53520', '52780', // Chicken category containing ham/bacon/beef stock
+  '53149', // Dessert containing lard
+  '53370', '53368', // Seafood containing beef stock/ham
+  '53373', '53389', '52913', '53060', '53361', '52903', '53299', '53388', '52981', '52925', '53332', // Side dishes
+  '52840', '53526', // Starters
+  '53073', '53518', '52906', '53467', '53336', '53203', // Vegetarian containing bacon/lard/pork
+  '52965', '52895', '52896' // Breakfast containing bacon
+];
+
 export async function fetchCategories() {
   try {
     const res = await fetch(`${BASE_URL}/categories.php`);
@@ -38,7 +48,8 @@ export async function fetchMealsByCategory(category) {
     return (data.meals || []).filter(
       (meal) => 
         !meal.strMeal.toLowerCase().includes('beef') &&
-        !meal.strMeal.toLowerCase().includes('pork')
+        !meal.strMeal.toLowerCase().includes('pork') &&
+        !INGREDIENT_BLACKLIST.includes(meal.idMeal)
     );
   } catch (error) {
     console.error(`Error fetching meals for category ${category}:`, error);
