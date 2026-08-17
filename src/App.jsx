@@ -18,10 +18,10 @@ export default function App() {
           <div>
             <Link to="/" className="inline-block hover:opacity-90 focus-visible:ring-2 focus-visible:ring-stamp-red focus-visible:ring-offset-2">
               <h1 className="font-elite text-3xl md:text-4xl text-ink tracking-tight uppercase font-bold">
-                L'Étoile Monospaced
+                The Tiffin Dispatch
               </h1>
               <span className="font-playfair text-lg md:text-xl text-stamp-red block italic -mt-1 font-semibold">
-                Kitchen & Espresso Bar
+                Dabbawalas of the Courier Press
               </span>
             </Link>
           </div>
@@ -57,14 +57,14 @@ export default function App() {
             <div className="w-full h-1 border-t border-dashed border-ink/10" />
             
             <div className="flex flex-col gap-1.5">
-              <span className="font-elite text-xs tracking-wider text-ink font-bold">L'ÉTOILE MONOSPACED</span>
-              <span>74 Monospace Blvd, Courier District, Dispatch Terminal #01</span>
+              <span className="font-elite text-xs tracking-wider text-ink font-bold">THE TIFFIN DISPATCH</span>
+              <span>12, MG Road, Fort, Mumbai - 400001 // Dispatch Terminal #01</span>
             </div>
 
             <div className="flex flex-wrap justify-center gap-x-6 gap-y-1 text-[9px] text-ink/40 border-y border-dashed border-ink/20 py-2.5 w-full">
               <span>HOURS: DAILY 12:00 – 23:00</span>
               <span>KITCHEN CLOSES: 22:30</span>
-              <span>TELEPHONE: 42-A-89</span>
+              <span>TELEPHONE: +91 22 2261 8989</span>
             </div>
 
             <p className="font-playfair text-xs italic text-ink/50 lowercase py-1 select-text">

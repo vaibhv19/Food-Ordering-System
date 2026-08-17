@@ -1,6 +1,6 @@
-# L'Étoile Monospaced
+# The Tiffin Dispatch
 
-L'Étoile Monospaced is a simulated food ordering app built for IBM Full Stack Web Development, Module IV (Advanced Frontend with React).
+The Tiffin Dispatch is a simulated food ordering app built for IBM Full Stack Web Development, Module IV (Advanced Frontend with React).
 
 ## What It Does
 This application simulates a restaurant ordering system. Users can:

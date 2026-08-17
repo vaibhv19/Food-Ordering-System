@@ -79,7 +79,7 @@ export default function CheckoutPage() {
           <div className="font-mono text-xs flex flex-col gap-4">
             <div className="text-center">
               <h3 className="font-elite text-base font-bold text-ink">KITCHEN SLIP COPY</h3>
-              <p className="text-[10px] text-ink/50 mt-0.5">L'ÉTOILE MONOSPACED CAFE</p>
+              <p className="text-[10px] text-ink/50 mt-0.5">THE TIFFIN DISPATCH CAFE</p>
               <p className="text-[10px] text-ink/50">ORDER ID: <span className="font-bold text-stamp-red">{orderDetails.orderNo}</span></p>
               <p className="text-[9px] text-ink/40">TIMESTAMP: {orderDetails.timestamp} // DEV HOST #1</p>
               <p className="text-[8px] text-ink/30">----------------------------------</p>
@@ -334,7 +334,7 @@ export default function CheckoutPage() {
         <div className="w-full md:w-2/5 bg-paper-light border-2 border-ink shadow-[6px_6px_0px_0px_rgba(28,26,23,0.1)] p-5 font-mono text-xs flex flex-col gap-4 rounded-none">
           <div className="text-center">
             <h3 className="font-elite text-sm uppercase font-bold text-ink">BILL TICKET TOTAL</h3>
-            <p className="text-[10px] text-ink/50">L'ÉTOILE MONOSPACED CAFE</p>
+            <p className="text-[10px] text-ink/50">THE TIFFIN DISPATCH CAFE</p>
             <p className="text-[8px] text-ink/30">-----------------------------</p>
           </div>
 

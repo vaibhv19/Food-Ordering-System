@@ -154,20 +154,20 @@ export default function MenuPage() {
 
         <div>
           <span className="font-mono text-[10px] text-stamp-red uppercase tracking-widest font-bold">
-            • Vintage Culinary Chronicle •
+            • DAILY DISPATCH CHRONICLE •
           </span>
           <h2 className="font-elite text-4xl md:text-5xl lg:text-6xl text-ink font-bold tracking-tight uppercase mt-1">
-            L'Étoile Monospaced
+            The Tiffin Dispatch
           </h2>
           <p className="font-playfair text-lg md:text-xl text-ink/80 italic mt-1">
-            "Where Typewriter Keys Meet Culinary Feasts"
+            "Freshly Dispatched Tiffins from the Monospace Press"
           </p>
         </div>
 
         <div className="w-full max-w-lg border-t border-b border-dashed border-ink/30 py-3 my-1 font-mono text-xs text-ink/80 flex flex-col sm:flex-row justify-around gap-2">
           <div>
             <span className="text-[10px] text-ink/40 block">LOCATION</span>
-            <span className="font-bold">74 Monospace Blvd, Courier District</span>
+            <span className="font-bold">12, MG Road, Fort, Mumbai - 400001</span>
           </div>
           <div className="border-r border-ink/10 hidden sm:block"></div>
           <div>
@@ -177,7 +177,7 @@ export default function MenuPage() {
           <div className="border-r border-ink/10 hidden sm:block"></div>
           <div>
             <span className="text-[10px] text-ink/40 block">DISPATCH PH.</span>
-            <span className="font-bold">42-A-89</span>
+            <span className="font-bold">+91 22 2261 8989</span>
           </div>
         </div>
 

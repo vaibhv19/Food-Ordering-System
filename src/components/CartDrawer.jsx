@@ -78,7 +78,7 @@ export default function CartDrawer({ isOpen, onClose }) {
         <div className="flex-1 overflow-y-auto p-5 font-mono text-xs flex flex-col">
           <div className="text-center mb-6">
             <h3 className="font-elite text-base uppercase font-bold text-ink">GUEST CHECK</h3>
-            <p className="text-[10px] text-ink/50 mt-0.5">L'ÉTOILE MONOSPACED CAFE</p>
+            <p className="text-[10px] text-ink/50 mt-0.5">THE TIFFIN DISPATCH CAFE</p>
             <p className="text-[8px] text-ink/30">-----------------------------</p>
             <p className="text-[9px] text-ink/40">SIMULATION TICKET // TABLE #01</p>
             <p className="text-[8px] text-ink/30">-----------------------------</p>
